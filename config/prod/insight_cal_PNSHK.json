@@ -1,0 +1,34 @@
+{
+    "status": "Review",
+    "model_registration_id": 9999,
+    "business_unit_id": 2,
+    "azure_template_params_for_data_preparation": "{\"min_workers\": 2, \"max_workers\": 10, \"workers_node_type\":\"Standard_D13_v2\", \"driver_node_type\": \"Standard_D13_v2\"}",
+    "azure_template_params_for_model_training": "{\"vmSize\":\"Standard_D14_v2\"}",
+    "azure_template_params_for_insights_calculation": "{\"vmSize\":\"Standard_D14_v2\"}",
+    "insights_sql_db_name": "INSIGHTS_SQL_DB_NAME",
+    "do_data_preparation": true,
+    "do_model_training": true,
+    "model_parameters": [
+        {
+            "name": "NAME 1",
+            "param_type": "JSON",
+            "param_value": {
+                "KEY 1": "VALUE 1",
+                "KEY 2": [
+                    999904,
+                    999995,
+                    999903
+                ]
+            }
+        }
+    ],
+    "api_dependencies": [],
+    "max_execution_duration": {
+        "model_training_max_hours": 24,
+        "data_preparation_max_hours": 24,
+        "insights_calculation_max_hours": 24,
+        "insights_conversion_max_hours": 4
+    },
+    "secrets": [],
+    "deployment_purpose": "Production"
+}

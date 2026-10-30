@@ -1,0 +1,48 @@
+# common
+project_env: dev
+base_url: https://dsia-test.bigdata.aswatson.net/data-science-factory
+web_url: https://dsia-test.bigdata.aswatson.net/web-ui/data-science-factory/login
+auth_url: https://login.microsoftonline.com/07ded315-3cca-4ecb-9003-358afb27567c/oauth2/v2.0/token
+
+# mec and pipeline
+business_units: # select target business units. Need to align with mec part
+  - PNSHK
+
+# mr for engine case creation / mr alone creation
+mr:
+  general:
+    model_version: MODEL_VERSION
+    model_description: MODEL_DESCRIPTION
+    data_preparation_model_source_code_git_tag_name: vx.y.z
+    model_training_model_source_code_git_tag_name: null
+    insights_calc_model_source_code_git_tag_name: null
+  # engine:
+  #   model_version: CDT_PNSHK_test_cli
+  #   model_description: CDT_PNSHK_test_cli
+  #   data_preparation_model_source_code_git_tag_name: feature/onboard_pnshk_fix
+  #   model_training_model_source_code_git_tag_name: feature/onboard_pnshk_fix
+  #   insights_calc_model_source_code_git_tag_name: feature/onboard_pnshk_fix
+
+# mec alone is for specifically create a mec with a target mr created initially
+# must set config_name and config_description as it needs to be unique for each mec
+mec:
+  PNSHK:
+    config_name: CONFIG_NAME
+    config_description: CONFIG_DESCRIPTION
+
+# pipeline for schedule case e2e only
+pipeline_params:
+  run_data_preparation: True # select from True, False
+  run_model_training: False # select from True, False
+  run_insights_calculation: False # select from True, False
+  auto_retries: 0
+  model_execution_config_id: 0
+
+# set DSIA schedule pipeline
+schedule_params:
+  run_data_preparation: True # select from True, False
+  run_model_training: True # select from True, False
+  run_insights_calculation: True # select from True, False
+  auto_retries: 0
+  model_execution_config_id: 0
+  cron_expression: 0 0 0 1 1 ?

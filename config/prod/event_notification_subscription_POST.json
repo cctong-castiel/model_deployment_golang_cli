@@ -1,0 +1,16 @@
+{
+    "subscription_target_id": 2088000,
+    "channel_id": 10000,
+    "subscription_parameters": {
+        "email_recipients": [
+            "XXX.XXX@aswatson.com"
+        ]
+    },
+    "subscription_target_type": "MODEL_REGISTRATION",
+    "message_types": [
+        "MLPhaseExec_DataPreparation_Failed",
+        "MLPhaseExec_InsightsCalculation_Failed",
+        "MLPhaseExec_ModelTraining_Failed",
+        "MLPhaseExec_InsightsCalculation_Completed"
+    ]
+}

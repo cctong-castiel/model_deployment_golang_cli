@@ -1,0 +1,28 @@
+{
+    "status": "Review",
+    "model_registration_id": 9999,
+    "business_unit_id": 2,
+    "config_name": "CONFIG_NAME",
+    "config_description": "CONFIG_DESCRIPTION",
+    "blob_with_input_data": null,
+    "insights_sql_db_name": null,
+    "mlflow_experiment_url": null,
+    "spark_conf_for_data_preparation": null,
+    "spark_conf_for_model_training": null,
+    "spark_conf_for_insights_calculation": null,
+    "spark_conf_for_insights_conversion": null,
+    "azure_template_params_for_data_preparation": "{\"min_workers\": 2, \"max_workers\": 10, \"workers_node_type\":\"Standard_D13_v2\", \"driver_node_type\": \"Standard_D13_v2\"}",
+    "azure_template_params_for_model_training": null,
+    "azure_template_params_for_insights_calculation": null,
+    "azure_template_params_for_insights_conversion": null,
+    "model_parameters": [],
+    "api_dependencies": [],
+    "max_execution_duration": {
+        "model_training_max_hours": 24,
+        "data_preparation_max_hours": 24,
+        "insights_calculation_max_hours": 24,
+        "insights_conversion_max_hours": 4
+    },
+    "secrets": [],
+    "deployment_purpose": "Testing"
+}

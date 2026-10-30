@@ -1,0 +1,42 @@
+# common
+project_env: prod
+base_url: https://dsia-prod.bigdata.aswatson.net/data-science-factory
+web_url: https://dsia-prod.bigdata.aswatson.net/web-ui/data-science-factory/login
+auth_url:
+
+# mec and pipeline
+business_units: # select target business units. Need to align with mec part
+  - PNSHK
+
+# mr for engine case creation / mr alone creation
+mr:
+  general:
+    model_version: MODEL_VERSION
+    model_description: MODEL_DESCRIPTION
+    data_preparation_model_source_code_git_tag_name: vx.y.z
+    model_training_model_source_code_git_tag_name: null
+    insights_calc_model_source_code_git_tag_name: null
+
+# mec alone is for specifically create a mec with a target mr created initially
+# must set config_name and config_description as it needs to be unique for each mec
+mec:
+  PNSHK:
+    config_name: CONFIG_NAME
+    config_description: CONFIG_DESCRIPTION
+
+# pipeline for schedule case e2e only
+pipeline_params:
+  run_data_preparation: True # select from True, False
+  run_model_training: True # select from True, False
+  run_insights_calculation: True # select from True, False
+  auto_retries: 0
+  model_execution_config_id: 0
+
+# set DSIA schedule pipeline
+schedule_params:
+  run_data_preparation: True # select from True, False
+  run_model_training: True # select from True, False
+  run_insights_calculation: True # select from True, False
+  auto_retries: 0
+  model_execution_config_id: 0
+  cron_expression: 0 0 0 1 1 ?
