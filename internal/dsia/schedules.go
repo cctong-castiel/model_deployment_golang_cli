@@ -1,7 +1,7 @@
 package call
 
 import (
-	api "dsia_template/internal/apiClient"
+	api "deploy_template/internal/apiClient"
 	"encoding/json"
 	"fmt"
 	"io"

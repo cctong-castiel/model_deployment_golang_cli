@@ -5,10 +5,10 @@ import (
 	"log"
 	"os"
 
-	cfg "dsia_template/internal"
-	"dsia_template/internal/apiClient"
-	"dsia_template/internal/auth"
-	call "dsia_template/internal/dsia"
+	cfg "deploy_template/internal"
+	"deploy_template/internal/apiClient"
+	"deploy_template/internal/auth"
+	call "deploy_template/internal/deploy"
 )
 
 // RunMR creates a Model Registration for the given task, env, and region.

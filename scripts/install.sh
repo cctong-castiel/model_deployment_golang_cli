@@ -3,10 +3,10 @@
 set -e
 
 INSTALL_DIR="$HOME/.local/bin"
-SOURCE_BINARY="bin/dsia-cli"
-TARGET_BINARY="$INSTALL_DIR/dsia-cli"
+SOURCE_BINARY="bin/deploy-cli"
+TARGET_BINARY="$INSTALL_DIR/deploy-cli"
 
-echo "Installing dsia-cli..."
+echo "Installing deploy-cli..."
 
 # Verify source binary exists
 if [ ! -f "$SOURCE_BINARY" ]; then

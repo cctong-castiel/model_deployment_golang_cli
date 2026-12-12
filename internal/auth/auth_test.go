@@ -8,19 +8,19 @@ import (
 	"strings"
 	"testing"
 
-	cfg "dsia_template/internal"
+	cfg "deploy_template/internal"
 )
 
-func TestDSIAURLFromConfig(t *testing.T) {
-	url, err := dsiaURLFromConfig(cfg.Config{WebUrl: "https://dsia.example/webui/data-science-factory/login"}, "dev", "asia")
+func TestDEPLOYURLFromConfig(t *testing.T) {
+	url, err := deployURLFromConfig(cfg.Config{WebUrl: "https://deploy.example/webui/data-science-factory/login"}, "dev", "asia")
 	if err != nil {
-		t.Fatalf("dsiaURLFromConfig() error: %v", err)
+		t.Fatalf("deployURLFromConfig() error: %v", err)
 	}
-	if url != "https://dsia.example/data-science-factory" {
-		t.Fatalf("dsiaURLFromConfig() = %q, want DSIA URL from base_url", url)
+	if url != "https://deploy.example/data-science-factory" {
+		t.Fatalf("deployURLFromConfig() = %q, want DEPLOY URL from base_url", url)
 	}
 
-	_, err = dsiaURLFromConfig(cfg.Config{}, "dev", "asia")
+	_, err = deployURLFromConfig(cfg.Config{}, "dev", "asia")
 	if err == nil {
 		t.Fatal("expected error when base_url is missing")
 	}
@@ -70,8 +70,8 @@ func TestSettingsFromAccessToken(t *testing.T) {
 }
 
 func TestSettingsFromAccessTokenEnvFallback(t *testing.T) {
-	t.Setenv("DSIA_TENANT_ID", "tenant-from-env")
-	t.Setenv("DSIA_CLIENT_ID", "client-from-env")
+	t.Setenv("DEPLOY_TENANT_ID", "tenant-from-env")
+	t.Setenv("DEPLOY_CLIENT_ID", "client-from-env")
 
 	token := makeSampleJWT(map[string]any{"exp": 9999999999})
 
@@ -91,8 +91,8 @@ func TestSettingsFromAccessTokenMissingCredentials(t *testing.T) {
 	dir := t.TempDir()
 	t.Chdir(dir)
 
-	_ = os.Unsetenv("DSIA_TENANT_ID")
-	_ = os.Unsetenv("DSIA_CLIENT_ID")
+	_ = os.Unsetenv("DEPLOY_TENANT_ID")
+	_ = os.Unsetenv("DEPLOY_CLIENT_ID")
 
 	token := makeSampleJWT(map[string]any{"exp": 9999999999})
 	_, err := SettingsFromAccessToken(token, nil)

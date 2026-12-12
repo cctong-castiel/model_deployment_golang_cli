@@ -1,7 +1,7 @@
 # common
 project_env: dev
-base_url: https://dsia-test.bigdata.eu.aswatson.net/data-science-factory
-web_url: https://dsia-prod.bigdata.eu.aswatson.net/web-ui/data-science-factory/login
+base_url: https://deploy-test.bigdata.eu.domain.net/data-science-factory
+web_url: https://deploy-prod.bigdata.eu.domain.net/web-ui/data-science-factory/login
 auth_url: 
 
 # mec and pipeline

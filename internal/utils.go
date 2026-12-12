@@ -25,7 +25,7 @@ type Config struct {
 	SchedulesPipelineParams SchedulesPipelineParams `yaml:"schedule_params"`
 }
 
-// LoginConfig holds optional Azure AD SSO settings for dsia-cli login.
+// LoginConfig holds optional Azure AD SSO settings for deploy-cli login.
 type LoginConfig struct {
 	ClientID string   `yaml:"client_id"`
 	TenantID string   `yaml:"tenant_id"`

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	cfg "dsia_template/internal"
+	cfg "deploy_template/internal"
 )
 
 // EnsureAccessToken returns a valid access token, refreshing it when expired.
@@ -27,7 +27,7 @@ func EnsureAccessToken() (string, error) {
 	}
 	if refreshToken == "" {
 		if accessToken == "" {
-			return "", fmt.Errorf("ACCESS_TOKEN is missing; run `dsia-cli login <projectEnv> <region>` first")
+			return "", fmt.Errorf("ACCESS_TOKEN is missing; run `deploy-cli login <projectEnv> <region>` first")
 		}
 		return accessToken, nil
 	}
@@ -125,8 +125,8 @@ func loginSettingsForRefresh(accessToken string) (LoginSettings, error) {
 
 	cfg.LoadEnv()
 
-	projectEnv := strings.TrimSpace(os.Getenv("DSIA_PROJECT_ENV"))
-	region := strings.TrimSpace(os.Getenv("DSIA_REGION"))
+	projectEnv := strings.TrimSpace(os.Getenv("DEPLOY_PROJECT_ENV"))
+	region := strings.TrimSpace(os.Getenv("DEPLOY_REGION"))
 	if projectEnv == "" {
 		projectEnv = "dev"
 	}
@@ -145,16 +145,16 @@ func loginSettingsForRefresh(accessToken string) (LoginSettings, error) {
 		tenantID = ParseTenantFromAuthURL(config.AuthUrl)
 	}
 	if tenantID == "" {
-		tenantID = strings.TrimSpace(os.Getenv("DSIA_TENANT_ID"))
+		tenantID = strings.TrimSpace(os.Getenv("DEPLOY_TENANT_ID"))
 	}
 
 	clientID := strings.TrimSpace(config.Login.ClientID)
 	if clientID == "" {
-		clientID = strings.TrimSpace(os.Getenv("DSIA_CLIENT_ID"))
+		clientID = strings.TrimSpace(os.Getenv("DEPLOY_CLIENT_ID"))
 	}
 
 	if tenantID == "" || clientID == "" {
-		return LoginSettings{}, fmt.Errorf("cannot refresh token without a valid ACCESS_TOKEN; run `dsia-cli login <projectEnv> <region>` again")
+		return LoginSettings{}, fmt.Errorf("cannot refresh token without a valid ACCESS_TOKEN; run `deploy-cli login <projectEnv> <region>` again")
 	}
 
 	return LoginSettings{

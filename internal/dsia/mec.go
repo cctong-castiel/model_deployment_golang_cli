@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"os"
 
-	cfg "dsia_template/internal"
-	api "dsia_template/internal/apiClient"
+	cfg "deploy_template/internal"
+	api "deploy_template/internal/apiClient"
 )
 
 type MEC struct {

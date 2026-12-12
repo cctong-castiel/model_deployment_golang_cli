@@ -1,7 +1,7 @@
 package cmd
 
 import (
-	"dsia_template/internal/cli"
+	"deploy_template/internal/cli"
 
 	"github.com/spf13/cobra"
 )
@@ -11,7 +11,7 @@ var pipelineMecIDs string
 var pipelineCmd = &cobra.Command{
 	Use:     "pipeline <projectEnv> <region>",
 	Short:   "Trigger pipeline runs for existing MEC IDs",
-	Example: "  dsia-cli pipeline --mecIDs 29333 dev eu",
+	Example: "  deploy-cli pipeline --mecIDs 29333 dev eu",
 	Args:    cobra.ExactArgs(2),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		ids, err := cli.ParseMecIDs(pipelineMecIDs)

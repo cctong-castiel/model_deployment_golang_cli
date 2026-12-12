@@ -1,7 +1,7 @@
 package cmd
 
 import (
-	"dsia_template/internal/cli"
+	"deploy_template/internal/cli"
 	"strconv"
 
 	"github.com/spf13/cobra"
@@ -10,7 +10,7 @@ import (
 var mecCmd = &cobra.Command{
 	Use:     "mec <mrId> <projectEnv> <region>",
 	Short:   "Create Model Execution Configs (MEC) for each business unit",
-	Example: "  dsia-cli mec 2103 dev asia",
+	Example: "  deploy-cli mec 2103 dev asia",
 	Args:    cobra.ExactArgs(3),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		mr, err := strconv.Atoi(args[0])

@@ -1,4 +1,4 @@
-module dsia_template
+module deploy_template
 
 go 1.25.0
 

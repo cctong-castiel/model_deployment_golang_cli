@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	cfg "dsia_template/internal"
+	cfg "deploy_template/internal"
 )
 
 // TokenPair holds OAuth tokens returned after interactive login.
@@ -20,7 +20,7 @@ type TokenPair struct {
 	RefreshToken string
 }
 
-// Login loads the DSIA URL from config, opens it in the browser for SSO, and saves
+// Login loads the DEPLOY URL from config, opens it in the browser for SSO, and saves
 // tokens to .env after the user completes login on the local helper page.
 func Login(ctx context.Context, projectEnv, region string) error {
 
@@ -29,13 +29,13 @@ func Login(ctx context.Context, projectEnv, region string) error {
 
 	// load the config YAML file
 	config := cfg.LoadConfig(projectEnv, region)
-	loginURL, err := dsiaURLFromConfig(config, projectEnv, region)
+	loginURL, err := deployURLFromConfig(config, projectEnv, region)
 	if err != nil {
 		return err
 	}
 
 	// Start the interactive login
-	fmt.Printf("Starting DSIA SSO login for %s (%s)...\n", projectEnv, region)
+	fmt.Printf("Starting DEPLOY SSO login for %s (%s)...\n", projectEnv, region)
 
 	tokens, err := InteractiveLogin(ctx, loginURL)
 	if err != nil {
@@ -47,18 +47,18 @@ func Login(ctx context.Context, projectEnv, region string) error {
 
 	updates := map[string]string{
 		"ACCESS_TOKEN":     tokens.AccessToken,
-		"DSIA_PROJECT_ENV": projectEnv,
-		"DSIA_REGION":      region,
+		"DEPLOY_PROJECT_ENV": projectEnv,
+		"DEPLOY_REGION":      region,
 	}
 	if tokens.RefreshToken != "" {
 		updates["REFRESH_TOKEN"] = tokens.RefreshToken
 	}
 
 	if settings, settingsErr := SettingsFromAccessToken(tokens.AccessToken, config.Login.Scopes); settingsErr == nil {
-		updates["DSIA_CLIENT_ID"] = settings.ClientID
-		updates["DSIA_TENANT_ID"] = settings.TenantID
+		updates["DEPLOY_CLIENT_ID"] = settings.ClientID
+		updates["DEPLOY_TENANT_ID"] = settings.TenantID
 	} else if tenantID := ParseTenantFromAuthURL(config.AuthUrl); tenantID != "" {
-		updates["DSIA_TENANT_ID"] = tenantID
+		updates["DEPLOY_TENANT_ID"] = tenantID
 	}
 
 	if err := UpdateEnvFile(".env", updates); err != nil {
@@ -69,7 +69,7 @@ func Login(ctx context.Context, projectEnv, region string) error {
 	return nil
 }
 
-func dsiaURLFromConfig(config cfg.Config, projectEnv, region string) (string, error) {
+func deployURLFromConfig(config cfg.Config, projectEnv, region string) (string, error) {
 	loginURL := strings.TrimSpace(config.WebUrl)
 	if loginURL == "" {
 		return "", fmt.Errorf("base_url is missing from config/%s/%s_%s_config.yaml", projectEnv, projectEnv, region)
@@ -77,13 +77,13 @@ func dsiaURLFromConfig(config cfg.Config, projectEnv, region string) (string, er
 	return loginURL, nil
 }
 
-// InteractiveLogin opens the DSIA website for SSO and collects tokens through a
+// InteractiveLogin opens the DEPLOY website for SSO and collects tokens through a
 // local callback page. The user signs in with their corporate email in the browser,
-// then pastes the tokens copied from the DSIA session into the local form.
+// then pastes the tokens copied from the DEPLOY session into the local form.
 func InteractiveLogin(ctx context.Context, loginURL string) (TokenPair, error) {
 
 	// Setup a local server for getting the access token and refresh token
-	// The local server is needed that cannot directly get those tokens from calling the DSIA login page
+	// The local server is needed that cannot directly get those tokens from calling the DEPLOY login page
 	loginURL = strings.TrimSpace(loginURL)
 	if loginURL == "" {
 		return TokenPair{}, fmt.Errorf("login URL is required")
@@ -154,7 +154,7 @@ func InteractiveLogin(ctx context.Context, loginURL string) (TokenPair, error) {
 	}()
 
 	fmt.Println()
-	fmt.Printf("DSIA login helper running at %s\n", callbackURL)
+	fmt.Printf("DEPLOY login helper running at %s\n", callbackURL)
 	fmt.Printf("Follow the steps in %s\n", callbackURL)
 	fmt.Println("Sign in with your corporate email, then paste your tokens into the helper page.")
 	fmt.Println()

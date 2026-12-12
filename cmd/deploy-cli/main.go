@@ -1,6 +1,6 @@
 package main
 
-import "dsia_template/cmd/dsia-cli/cmd"
+import "deploy_template/cmd/deploy-cli/cmd"
 
 func main() {
 	cmd.Execute()

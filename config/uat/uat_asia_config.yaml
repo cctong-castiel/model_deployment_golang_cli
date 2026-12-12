@@ -1,7 +1,7 @@
 # common
 project_env: uat
-base_url: https://dsia-prod.bigdata.aswatson.net/data-science-factory
-web_url: https://dsia-prod.bigdata.aswatson.net/web-ui/data-science-factory/login
+base_url: https://deploy-prod.bigdata.domain.net/data-science-factory
+web_url: https://deploy-prod.bigdata.domain.net/web-ui/data-science-factory/login
 auth_url:
 
 # mec and pipeline
@@ -32,7 +32,7 @@ pipeline_params:
   auto_retries: 0
   model_execution_config_id: 0
 
-# set DSIA schedule pipeline
+# set DEPLOY schedule pipeline
 schedule_params:
   run_data_preparation: True # select from True, False
   run_model_training: True # select from True, False

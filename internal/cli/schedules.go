@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"log"
 
-	cfg "dsia_template/internal"
-	api "dsia_template/internal/apiClient"
-	"dsia_template/internal/auth"
-	call "dsia_template/internal/dsia"
+	cfg "deploy_template/internal"
+	api "deploy_template/internal/apiClient"
+	"deploy_template/internal/auth"
+	call "deploy_template/internal/deploy"
 )
 
 // RunSchedulesPipeline triggers pipeline runs for the given MEC IDs.

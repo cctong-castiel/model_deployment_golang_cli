@@ -7,9 +7,9 @@ import (
 )
 
 var rootCmd = &cobra.Command{
-	Use:   "dsia-cli",
-	Short: "CLI for DSIA MR/MEC/Pipeline/Insight Calculation flows",
-	Long:  "Trigger DSIA API flows programmatically. Run from the repository root where config/ and .env are located.",
+	Use:   "deploy-cli",
+	Short: "CLI for DEPLOY MR/MEC/Pipeline/Insight Calculation flows",
+	Long:  "Trigger DEPLOY API flows programmatically. Run from the repository root where config/ and .env are located.",
 }
 
 // Execute runs the root command.

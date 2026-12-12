@@ -8,9 +8,9 @@ import (
 	"os"
 	"strings"
 
-	cfg "dsia_template/internal"
-	"dsia_template/internal/apiClient"
-	api "dsia_template/internal/apiClient"
+	cfg "deploy_template/internal"
+	"deploy_template/internal/apiClient"
+	api "deploy_template/internal/apiClient"
 )
 
 type InsightCal struct{}

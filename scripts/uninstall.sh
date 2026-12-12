@@ -2,9 +2,9 @@
 
 set -e
 
-INSTALL_PATH="$HOME/.local/bin/dsia-cli"
+INSTALL_PATH="$HOME/.local/bin/deploy-cli"
 
-echo "Uninstalling dsia-cli..."
+echo "Uninstalling deploy-cli..."
 
 if [ -f "$INSTALL_PATH" ]; then
     rm -f "$INSTALL_PATH"
@@ -13,4 +13,4 @@ else
     echo "✓ No installation found at $INSTALL_PATH"
 fi
 
-echo "dsia-cli successfully uninstalled."
+echo "deploy-cli successfully uninstalled."

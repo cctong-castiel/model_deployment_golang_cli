@@ -3,7 +3,7 @@
     "channel_id": 10000,
     "subscription_parameters": {
         "email_recipients": [
-            "XXX.XXX@aswatson.com"
+            "XXX.XXX@domain.com"
         ]
     },
     "subscription_target_type": "MODEL_REGISTRATION",

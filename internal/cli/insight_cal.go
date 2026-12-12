@@ -5,9 +5,9 @@ import (
 	"log"
 	"os"
 
-	cfg "dsia_template/internal"
-	api "dsia_template/internal/apiClient"
-	call "dsia_template/internal/dsia"
+	cfg "deploy_template/internal"
+	api "deploy_template/internal/apiClient"
+	call "deploy_template/internal/deploy"
 )
 
 // RunInsightCal triggers insight calculation for each business unit using Azure AD client credentials.

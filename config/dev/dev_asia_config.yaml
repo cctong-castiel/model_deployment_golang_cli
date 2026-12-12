@@ -1,8 +1,8 @@
 # common
 project_env: dev
-base_url: https://dsia-test.bigdata.aswatson.net/data-science-factory
-web_url: https://dsia-test.bigdata.aswatson.net/web-ui/data-science-factory/login
-auth_url: https://login.microsoftonline.com/07ded315-3cca-4ecb-9003-358afb27567c/oauth2/v2.0/token
+base_url: https://deploy-test.bigdata.domain.net/data-science-factory
+web_url: https://deploy-test.bigdata.domain.net/web-ui/data-science-factory/login
+auth_url: https://login.microsoftonline.com/XXXXXXXXXXXXX/oauth2/v2.0/token
 
 # mec and pipeline
 business_units: # select target business units. Need to align with mec part
@@ -38,7 +38,7 @@ pipeline_params:
   auto_retries: 0
   model_execution_config_id: 0
 
-# set DSIA schedule pipeline
+# set DEPLOY schedule pipeline
 schedule_params:
   run_data_preparation: True # select from True, False
   run_model_training: True # select from True, False

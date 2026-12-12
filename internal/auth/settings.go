@@ -23,8 +23,8 @@ type LoginSettings struct {
 }
 
 // SettingsFromAccessToken extracts Azure AD tenant and client IDs from a JWT access
-// token issued after DSIA website SSO. Refresh requests reuse the same app registration
-// embedded in the token, so DSIA_CLIENT_ID and DSIA_TENANT_ID are not required.
+// token issued after DEPLOY website SSO. Refresh requests reuse the same app registration
+// embedded in the token, so DEPLOY_CLIENT_ID and DEPLOY_TENANT_ID are not required.
 func SettingsFromAccessToken(accessToken string, scopes []string) (LoginSettings, error) {
 	// Decode the JWT token
 	claims, err := decodeJWTClaims(accessToken)
@@ -35,19 +35,19 @@ func SettingsFromAccessToken(accessToken string, scopes []string) (LoginSettings
 	// Get tenantID
 	tenantID := tenantFromClaims(claims)
 	if tenantID == "" {
-		tenantID = strings.TrimSpace(os.Getenv("DSIA_TENANT_ID"))
+		tenantID = strings.TrimSpace(os.Getenv("DEPLOY_TENANT_ID"))
 	}
 	if tenantID == "" {
-		return LoginSettings{}, fmt.Errorf("could not determine tenant ID from access token; paste a fresh token from DSIA or set DSIA_TENANT_ID")
+		return LoginSettings{}, fmt.Errorf("could not determine tenant ID from access token; paste a fresh token from DEPLOY or set DEPLOY_TENANT_ID")
 	}
 
 	// Get clientID
 	clientID := clientIDFromClaims(claims)
 	if clientID == "" {
-		clientID = strings.TrimSpace(os.Getenv("DSIA_CLIENT_ID"))
+		clientID = strings.TrimSpace(os.Getenv("DEPLOY_CLIENT_ID"))
 	}
 	if clientID == "" {
-		return LoginSettings{}, fmt.Errorf("could not determine client ID from access token; paste a fresh token from DSIA or set DSIA_CLIENT_ID")
+		return LoginSettings{}, fmt.Errorf("could not determine client ID from access token; paste a fresh token from DEPLOY or set DEPLOY_CLIENT_ID")
 	}
 
 	// Set Scopes

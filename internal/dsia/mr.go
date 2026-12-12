@@ -8,8 +8,8 @@ import (
 	"os"
 	"time"
 
-	cfg "dsia_template/internal"
-	api "dsia_template/internal/apiClient"
+	cfg "deploy_template/internal"
+	api "deploy_template/internal/apiClient"
 )
 
 // #region agent log
@@ -26,7 +26,7 @@ func debugLogMR(hypothesisId, location, message string, data map[string]interfac
 	if err != nil {
 		return
 	}
-	f, err := os.OpenFile("/home/castieltong/dev/projects/dsia/dsia_cli_deployment/.cursor/debug-d2c4db.log", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+	f, err := os.OpenFile("/home/castieltong/dev/projects/deploy/deploy_cli_deployment/.cursor/debug-d2c4db.log", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
 	if err != nil {
 		return
 	}
